@@ -1,12 +1,20 @@
 # Sorting Visualizer
 
-Bu proje, C++ ve SDL2 kütüphanesi kullanılarak geliştirilmiş bir sıralama algoritması görselleştiricisidir. Şu anda **Bubble Sort** algoritmasını görselleştirmektedir.
+Bu proje, C++ ve SDL2 kütüphanesi kullanılarak geliştirilmiş bir sıralama algoritması görselleştiricisidir. Şu anda **Bubble Sort** ve **Merge Sort** algoritmalarını görselleştirmektedir.
 
 ## Özellikler
 
 - Rastgele üretilen veriler üzerinde sıralama işlemi.
 - Sıralama işlemi sırasında anlık görselleştirme.
 - Sıralama tamamlandığında doğrulama animasyonu.
+- Klavye kısayolları ile farklı algoritmaları başlatma.
+
+## Kullanım (Kontroller)
+
+Uygulama açıldığında rastgele çubuklar ekrana gelir. Aşağıdaki tuşları kullanarak sıralama işlemini başlatabilirsiniz:
+
+- **'a' Tuşu**: Merge Sort algoritmasını başlatır.
+- **'d' Tuşu**: Bubble Sort algoritmasını başlatır.
 
 ## Gelecek Planları
 
@@ -14,7 +22,6 @@ Bu proje, C++ ve SDL2 kütüphanesi kullanılarak geliştirilmiş bir sıralama 
 
 - Selection Sort
 - Insertion Sort
-- Merge Sort
 - Quick Sort
 - Heap Sort
 
