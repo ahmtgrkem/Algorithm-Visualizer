@@ -31,7 +31,7 @@ void draw_rects(ArrayList<SDL_Rect> &rects, SDL_Surface *psurface, int index = -
     }
 }
 
-int main()
+int main(int argc, char *argv[])
 {
     SDL_Window *pwindow = SDL_CreateWindow("Visualizer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WIDTH, HEIGTH, 0);
     SDL_Surface *psurface = SDL_GetWindowSurface(pwindow);
@@ -71,8 +71,14 @@ int main()
                     Bubble_Sort(*rects, psurface, pwindow);
                     Animate_Completion(*rects, psurface, pwindow);
                 }
+                if (event.key.keysym.sym == 's')
+                {
+                    Selection_Sort(*rects, psurface, pwindow);
+                    Animate_Completion(*rects, psurface, pwindow);
+                }
             }
         }
         SDL_UpdateWindowSurface(pwindow);
     }
+    return 0;
 }
