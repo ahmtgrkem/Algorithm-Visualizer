@@ -76,6 +76,11 @@ int main(int argc, char *argv[])
                     Selection_Sort(*rects, psurface, pwindow);
                     Animate_Completion(*rects, psurface, pwindow);
                 }
+                if (event.key.keysym.sym == 'w')
+                {
+                    Insertion_Sort(*rects, psurface, pwindow);
+                    Animate_Completion(*rects, psurface, pwindow);
+                }
             }
         }
         SDL_UpdateWindowSurface(pwindow);

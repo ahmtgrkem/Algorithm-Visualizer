@@ -85,6 +85,60 @@ bool Selection_Sort(ArrayList<SDL_Rect> &rects, SDL_Surface *psurface, SDL_Windo
     return true;
 }
 
+bool Insertion_Sort(ArrayList<SDL_Rect> &rects, SDL_Surface *psurface, SDL_Window *pwindow)
+{
+    for (int i = 1; i < rects.size(); i++)
+    {
+        SDL_Event event;
+        while (SDL_PollEvent(&event))
+        {
+            if (event.type == SDL_QUIT)
+            {
+                return false;
+            }
+        }
+
+        SDL_Rect key = rects[i];
+        int j = i - 1;
+
+        while (j >= 0 && rects[j].h > key.h)
+        {
+            while (SDL_PollEvent(&event))
+            {
+                if (event.type == SDL_QUIT)
+                {
+                    return false;
+                }
+            }
+
+            // x değerini kaydediyoruz.
+            int x1 = rects[j + 1].x;
+            // rect'i arraylistte bir sağa kaydırıyoruz.
+            rects[j + 1] = rects[j];
+            // x değerini geri yüklüyoruz.
+            rects[j + 1].x = x1;
+
+            Draw_Data(rects, psurface, j + 1, 0xFFFFFF);
+            SDL_UpdateWindowSurface(pwindow);
+            SDL_Delay(10);
+
+            j--;
+        }
+
+        // x değerini kaydediyoruz.
+        int x1 = rects[j + 1].x;
+        // key rect'ini doğru yerine yerleştiriyoruz.
+        rects[j + 1] = key;
+        // x değerini geri yüklüyoruz.
+        rects[j + 1].x = x1;
+
+        Draw_Data(rects, psurface, j + 1, 0xFFFFFF);
+        SDL_UpdateWindowSurface(pwindow);
+        SDL_Delay(10);
+    }
+    return true;
+}
+
 void Merge_Sort(ArrayList<SDL_Rect> &rects, int low, int high, SDL_Surface *psurface, SDL_Window *pwindow)
 {
     if (low < high)
