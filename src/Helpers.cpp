@@ -74,6 +74,63 @@ void Merge(ArrayList<SDL_Rect> &rects, int low, int high, int mid, SDL_Surface *
     }
 }
 
+int Partition(ArrayList<SDL_Rect> &rects, int low, int high, SDL_Surface *psurface, SDL_Window *pwindow)
+{
+    int pivot = rects[high].h;
+    int i = low - 1;
+
+    for (int j = low; j < high; j++)
+    {
+        SDL_Event event;
+        while (SDL_PollEvent(&event))
+        {
+            if (event.type == SDL_QUIT)
+            {
+                exit(0);
+            }
+        }
+
+        if (rects[j].h < pivot)
+        {
+            i++;
+
+            // x değerlerini kaydediyoruz.
+            int x1 = rects[i].x;
+            int x2 = rects[j].x;
+            // rect'leri arraylistte yer değiştiriyoruz.
+            SDL_Rect temp = rects[i];
+            rects[i] = rects[j];
+            rects[j] = temp;
+
+            // x değerlerini de değiştiriyoruz.
+            rects[i].x = x1;
+            rects[j].x = x2;
+
+            Draw_Data(rects, psurface, i);
+            SDL_UpdateWindowSurface(pwindow);
+            SDL_Delay(10);
+        }
+    }
+
+    // x değerlerini kaydediyoruz.
+    int x1 = rects[i + 1].x;
+    int x2 = rects[high].x;
+    // pivot rect'ini doğru yerine yerleştiriyoruz.
+    SDL_Rect temp = rects[i + 1];
+    rects[i + 1] = rects[high];
+    rects[high] = temp;
+
+    // x değerlerini de değiştiriyoruz.
+    rects[i + 1].x = x1;
+    rects[high].x = x2;
+
+    Draw_Data(rects, psurface, i + 1);
+    SDL_UpdateWindowSurface(pwindow);
+    SDL_Delay(10);
+
+    return i + 1;
+}
+
 void Animate_Completion(ArrayList<SDL_Rect> &rects, SDL_Surface *psurface, SDL_Window *pwindow)
 {
     for (int i = 0; i < rects.size(); i++)

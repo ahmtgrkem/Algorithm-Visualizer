@@ -153,3 +153,16 @@ void Merge_Sort(ArrayList<SDL_Rect> &rects, int low, int high, SDL_Surface *psur
 
     return;
 }
+
+void Quick_Sort(ArrayList<SDL_Rect> &rects, int low, int high, SDL_Surface *psurface, SDL_Window *pwindow)
+{
+    if (low < high)
+    {
+        int pi = Partition(rects, low, high, psurface, pwindow);
+
+        Quick_Sort(rects, low, pi - 1, psurface, pwindow);
+        Quick_Sort(rects, pi + 1, high, psurface, pwindow);
+    }
+
+    return;
+}
