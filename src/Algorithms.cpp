@@ -166,3 +166,56 @@ void Quick_Sort(ArrayList<SDL_Rect> &rects, int low, int high, SDL_Surface *psur
 
     return;
 }
+
+bool Heap_Sort(ArrayList<SDL_Rect> &rects, SDL_Surface *psurface, SDL_Window *pwindow)
+{
+    int n = rects.size();
+
+    // Max heap oluşturuyoruz.
+    for (int i = n / 2 - 1; i >= 0; i--)
+    {
+        SDL_Event event;
+        while (SDL_PollEvent(&event))
+        {
+            if (event.type == SDL_QUIT)
+            {
+                return false;
+            }
+        }
+
+        Heapify(rects, n, i, psurface, pwindow);
+    }
+
+    // Heap'ten elemanları tek tek çıkarıp sona yerleştiriyoruz.
+    for (int i = n - 1; i > 0; i--)
+    {
+        SDL_Event event;
+        while (SDL_PollEvent(&event))
+        {
+            if (event.type == SDL_QUIT)
+            {
+                return false;
+            }
+        }
+
+        // x değerlerini kaydediyoruz.
+        int x1 = rects[0].x;
+        int x2 = rects[i].x;
+        // rect'leri arraylistte yer değiştiriyoruz.
+        SDL_Rect temp = rects[0];
+        rects[0] = rects[i];
+        rects[i] = temp;
+
+        // x değerlerini de değiştiriyoruz.
+        rects[0].x = x1;
+        rects[i].x = x2;
+
+        Draw_Data(rects, psurface, i, 0xFFFFFF);
+        SDL_UpdateWindowSurface(pwindow);
+        SDL_Delay(10);
+
+        Heapify(rects, i, 0, psurface, pwindow);
+    }
+
+    return true;
+}

@@ -131,6 +131,53 @@ int Partition(ArrayList<SDL_Rect> &rects, int low, int high, SDL_Surface *psurfa
     return i + 1;
 }
 
+void Heapify(ArrayList<SDL_Rect> &rects, int n, int i, SDL_Surface *psurface, SDL_Window *pwindow)
+{
+    SDL_Event event;
+    while (SDL_PollEvent(&event))
+    {
+        if (event.type == SDL_QUIT)
+        {
+            exit(0);
+        }
+    }
+
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    if (left < n && rects[left].h > rects[largest].h)
+    {
+        largest = left;
+    }
+
+    if (right < n && rects[right].h > rects[largest].h)
+    {
+        largest = right;
+    }
+
+    if (largest != i)
+    {
+        // x değerlerini kaydediyoruz.
+        int x1 = rects[i].x;
+        int x2 = rects[largest].x;
+        // rect'leri arraylistte yer değiştiriyoruz.
+        SDL_Rect temp = rects[i];
+        rects[i] = rects[largest];
+        rects[largest] = temp;
+
+        // x değerlerini de değiştiriyoruz.
+        rects[i].x = x1;
+        rects[largest].x = x2;
+
+        Draw_Data(rects, psurface, largest);
+        SDL_UpdateWindowSurface(pwindow);
+        SDL_Delay(10);
+
+        Heapify(rects, n, largest, psurface, pwindow);
+    }
+}
+
 void Animate_Completion(ArrayList<SDL_Rect> &rects, SDL_Surface *psurface, SDL_Window *pwindow)
 {
     for (int i = 0; i < rects.size(); i++)

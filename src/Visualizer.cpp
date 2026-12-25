@@ -86,6 +86,11 @@ int main(int argc, char *argv[])
                     Quick_Sort(*rects, 0, rects->size() - 1, psurface, pwindow);
                     Animate_Completion(*rects, psurface, pwindow);
                 }
+                if (event.key.keysym.sym == 'h')
+                {
+                    Heap_Sort(*rects, psurface, pwindow);
+                    Animate_Completion(*rects, psurface, pwindow);
+                }
             }
         }
         SDL_UpdateWindowSurface(pwindow);
